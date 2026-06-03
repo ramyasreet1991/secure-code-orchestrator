@@ -1,0 +1,74 @@
+{
+  "AUTO": {
+    "avg_sentiment": 0.117,
+    "avg_stress_relevance": 0.114
+  },
+  "METL": {
+    "avg_sentiment": -0.577,
+    "avg_stress_relevance": 0.638
+  },
+  "CHEM": {
+    "avg_sentiment": 0.09,
+    "avg_stress_relevance": 0.164
+  },
+  "FOOD": {
+    "avg_sentiment": 0.201,
+    "avg_stress_relevance": 0.39
+  },
+  "AGRI": {
+    "avg_sentiment": -0.046,
+    "avg_stress_relevance": 0.204
+  },
+  "PHRM": {
+    "avg_sentiment": -0.102,
+    "avg_stress_relevance": 0.158
+  },
+  "TECH": {
+    "avg_sentiment": -0.147,
+    "avg_stress_relevance": 0.182
+  },
+  "TELC": {
+    "avg_sentiment": -0.129,
+    "avg_stress_relevance": 0.24
+  },
+  "ENRG": {
+    "avg_sentiment": 0.236,
+    "avg_stress_relevance": 0.149
+  },
+  "REIT": {
+    "avg_sentiment": -0.346,
+    "avg_stress_relevance": 0.893
+  },
+  "TRAN": {
+    "avg_sentiment": -0.048,
+    "avg_stress_relevance": 0.222
+  },
+  "CONS": {
+    "avg_sentiment": -0.331,
+    "avg_stress_relevance": 0.668
+  },
+  "RETL": {
+    "avg_sentiment": 0.066,
+    "avg_stress_relevance": 0.332
+  },
+  "HLTH": {
+    "avg_sentiment": 0.105,
+    "avg_stress_relevance": 0.232
+  },
+  "MDIA": {
+    "avg_sentiment": 0.219,
+    "avg_stress_relevance": 0.119
+  },
+  "INDU": {
+    "avg_sentiment": 0.163,
+    "avg_stress_relevance": 0.256
+  },
+  "FINC": {
+    "avg_sentiment": -0.14,
+    "avg_stress_relevance": 0.311
+  },
+  "DEFN": {
+    "avg_sentiment": 0.234,
+    "avg_stress_relevance": 0.367
+  }
+}

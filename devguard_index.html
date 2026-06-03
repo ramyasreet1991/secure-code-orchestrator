@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEVGUARD // Autonomous Security Engine</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --bg-main: #0B0F19;
+  --bg-card: #111827;
+  --bg-sidebar: #0D1321;
+  --border-color: #1F2937;
+  
+  --primary: #A855F7;      /* Neon Purple */
+  --primary-glow: rgba(168, 85, 247, 0.15);
+  --secondary: #EC4899;    /* Neon Pink */
+  --cyan: #06B6D4;         /* Cyber Cyan */
+  --green: #10B981;        /* Secure Green */
+  --amber: #F59E0B;        /* Warning Amber */
+  --red: #EF4444;          /* Critical Red */
+  
+  --text-main: #F3F4F6;
+  --text-muted: #9CA3AF;
+  --text-dark: #6B7280;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  height: 64px;
+  background-color: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.brand-text {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.brand-text span {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--green);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--green);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  flex: 1;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Task list styling */
+.tasks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-card {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.task-card:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.task-card.active {
+  border-color: var(--primary);
+  background-color: rgba(168, 85, 247, 0.05);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.05);
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.task-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.task-diff {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.task-diff.COMPLEX { background-color: rgba(239, 68, 68, 0.12); color: var(--red); }
+.task-diff.MEDIUM { background-color: rgba(245, 158, 11, 0.12); color: var(--amber); }
+
+.task-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Control Panel */
+.controls-card {
+  background-color: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+.btn-primary {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
+}
+
+.btn-cyan {
+  background: var(--cyan);
+  color: #000;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-main);
+  border-color: var(--text-muted);
+}
+
+/* Policy Weights View */
+.policies-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.policy-surface-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--primary);
+  font-family: 'Fira Code', monospace;
+  margin-bottom: 4px;
+}
+
+.policy-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 0;
+}
+
+.policy-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-family: 'Fira Code', monospace;
+  color: var(--text-muted);
+}
+
+.policy-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.policy-weight-val {
+  color: var(--cyan);
+}
+
+.policy-bar-container {
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.policy-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--cyan), var(--primary));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Main Dashboard Panel */
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* Telemetry Section */
+.telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--border-color);
+}
+
+.stat-card.primary::before { background: var(--primary); }
+.stat-card.secondary::before { background: var(--secondary); }
+.stat-card.cyan::before { background: var(--cyan); }
+.stat-card.red::before { background: var(--red); }
+.stat-card.green::before { background: var(--green); }
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: 'Fira Code', monospace;
+}
+
+/* Middle Layout: Graph + DAG */
+.middle-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 20px;
+  min-height: 250px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title i {
+  color: var(--primary);
+}
+
+.chart-wrapper {
+  flex: 1;
+  position: relative;
+  min-height: 180px;
+}
+
+/* DAG Visualizer */
+.dag-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.dag-node {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 16px;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  text-align: center;
+}
+
+.dag-node:hover {
+  border-color: var(--cyan);
+  background-color: rgba(6, 182, 212, 0.02);
+}
+
+.dag-node.active {
+  border-color: var(--primary);
+  background: rgba(168, 85, 247, 0.06);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+}
+
+.dag-node-title {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dag-node-surface {
+  font-size: 9px;
+  font-family: 'Fira Code', monospace;
+  color: var(--cyan);
+  margin-top: 2px;
+}
+
+.dag-line {
+  height: 16px;
+  width: 2px;
+  background-color: var(--border-color);
+  position: relative;
+}
+
+.dag-line::after {
+  content: '▼';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  color: var(--border-color);
+}
+
+/* Code Sandbox */
+.sandbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  flex: 1;
+}
+
+.code-container {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #020617;
+  height: 380px;
+}
+
+.code-header {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.code-title {
+  font-size: 12px;
+  font-family: 'Fira Code', monospace;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.code-badge {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.code-badge.SECURE { background-color: rgba(16, 185, 129, 0.12); color: var(--green); }
+.code-badge.UNSECURE { background-color: rgba(239, 68, 68, 0.12); color: var(--red); }
+
+.code-body {
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: #94A3B8;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.code-explanation {
+  background-color: rgba(255, 255, 255, 0.01);
+  border-top: 1px solid var(--border-color);
+  padding: 12px 16px;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Auditor Findings */
+.findings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 330px;
+  padding-right: 4px;
+}
+
+.finding-card {
+  background-color: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.finding-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.finding-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.finding-severity {
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.finding-severity.CRITICAL { background-color: rgba(239, 68, 68, 0.15); color: var(--red); }
+.finding-severity.HIGH { background-color: rgba(245, 158, 11, 0.15); color: var(--amber); }
+.finding-severity.MEDIUM { background-color: rgba(6, 182, 212, 0.15); color: var(--cyan); }
+
+.finding-msg {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.finding-meta {
+  font-size: 9px;
+  font-family: 'Fira Code', monospace;
+  color: var(--text-dark);
+}
+
+.loading-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  height: 100%;
+}
+
+.pulse-glow {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px var(--primary-glow); }
+  to { box-shadow: 0 0 15px rgba(168, 85, 247, 0.3); }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dark);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">
+    <div class="brand-icon"></div>
+    <div class="brand-text">DEVGUARD // <span>Secure Token PPO</span></div>
+  </div>
+  <div class="status-badge">
+    <span class="status-dot"></span>
+    Agent Training loop active (Port 8080)
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div>
+      <div class="section-title">Coding Specifications</div>
+      <div class="tasks-container" id="tasks-container">
+        <div class="loading-overlay">Loading specs...</div>
+      </div>
+    </div>
+    
+    <div>
+      <div class="section-title">RL Controls</div>
+      <div class="controls-card">
+        <button class="btn btn-primary" onclick="runEpoch()"><i class="icon"></i>Run 1 Epoch (Code & Audit)</button>
+        <button class="btn btn-cyan" onclick="runPPOTrain()">Run 30-Epoch PPO Train</button>
+        <button class="btn btn-outline" onclick="resetPolicies()">Reset Weights</button>
+      </div>
+    </div>
+    
+    <div style="flex: 1; display: flex; flex-direction: column;">
+      <div class="section-title">Active Prompt Policies</div>
+      <div class="policies-box" id="policies-container" style="overflow-y: auto; flex: 1;">
+        <div class="loading-overlay">Loading weights...</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- MAIN WORKSPACE -->
+  <div class="main-panel">
+    <!-- Telemetry Cards -->
+    <div class="telemetry-row">
+      <div class="stat-card primary">
+        <div class="stat-label">Training Epoch</div>
+        <div class="stat-val" id="tel-epoch">—</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Vulnerabilities</div>
+        <div class="stat-val" id="tel-vulns">—</div>
+      </div>
+      <div class="stat-card cyan">
+        <div class="stat-label">Avg PPO Reward</div>
+        <div class="stat-val" id="tel-reward">—</div>
+      </div>
+      <div class="stat-card secondary">
+        <div class="stat-label">Policy Entropy</div>
+        <div class="stat-val" id="tel-entropy">—</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Security Debt</div>
+        <div class="stat-val" id="tel-debt">—</div>
+      </div>
+    </div>
+    
+    <!-- Middle Visualizers (Chart & DAG) -->
+    <div class="middle-grid">
+      <!-- PPO Convergence Graph -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">PPO Reward & Vulnerability Convergence</div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="ppo-chart"></canvas>
+        </div>
+      </div>
+      
+      <!-- Dependency Decomposition DAG -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Architect Decomposition DAG</div>
+        </div>
+        <div class="dag-wrapper" id="dag-container">
+          <div style="color: var(--text-muted); text-align: center; font-size: 11px;">
+            Select a task spec and execute an epoch to construct the subtask DAG nodes.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Code Sandbox Workbench -->
+    <div class="sandbox-grid">
+      <!-- Coder Editor -->
+      <div class="code-container">
+        <div class="code-header">
+          <div class="code-title" id="code-node-name">Coder Workspace</div>
+          <span class="code-badge" id="code-security-badge">—</span>
+        </div>
+        <pre class="code-body" id="code-content"><code># Run code generation above.
+# Click nodes in the Architect's DAG to view generated python code snippets.</code></pre>
+        <div class="code-explanation" id="code-explanation-text">
+          No active code generation trace is loaded. Run an epoch execution step to view agent decisions.
+        </div>
+      </div>
+      
+      <!-- Auditor Findings -->
+      <div class="card" style="padding: 16px;">
+        <div class="card-header" style="margin-bottom: 8px;">
+          <div class="card-title">Auditor Security Findings</div>
+        </div>
+        <div class="findings-container" id="findings-container">
+          <div style="color: var(--text-muted); text-align: center; padding: 40px 10px;">
+            No audited results available. Run generation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = window.location.origin;
+let tasks = [];
+let selectedTaskId = "ledger_ingestion";
+let activeResult = null;
+let ppoChart = null;
+
+// DOM Load
+window.addEventListener('DOMContentLoaded', () => {
+  loadTasks();
+  loadPolicies();
+  initChart();
+});
+
+// APIs
+async function loadTasks() {
+  try {
+    const r = await fetch(`${API}/api/devguard/tasks`).then(res => res.json());
+    tasks = r.tasks;
+    document.getElementById('tasks-container').innerHTML = tasks.map(t => `
+      <div class="task-card ${t.id === selectedTaskId ? 'active' : ''}" id="task-${t.id}" onclick="selectTask('${t.id}')">
+        <div class="task-meta">
+          <span class="task-name">${t.title}</span>
+          <span class="task-diff ${t.difficulty}">${t.difficulty}</span>
+        </div>
+        <div class="task-desc">${t.specification}</div>
+      </div>
+    `).join('');
+  } catch(e) {
+    document.getElementById('tasks-container').innerHTML = '<div class="loading-overlay">Failed to load specs</div>';
+  }
+}
+
+function selectTask(id) {
+  selectedTaskId = id;
+  document.querySelectorAll('.task-card').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(`task-${id}`);
+  if (target) target.classList.add('active');
+}
+
+async function loadPolicies() {
+  try {
+    const r = await fetch(`${API}/api/devguard/policy`).then(res => res.json());
+    let html = '';
+    
+    // Key rules for highlighting
+    const highlightRules = ["strict_jwt_validation", "no_secrets_in_code", "parameterized_queries", "ssrf_url_whitelisting", "secure_cryptographic_hashes"];
+    
+    for (const surface in r.weights) {
+      html += `
+        <div style="margin-top: 12px;">
+          <div class="policy-surface-title">${surface}</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+      `;
+      for (const rule in r.weights[surface]) {
+        const val = r.weights[surface][rule];
+        const isHighlight = highlightRules.includes(rule);
+        const color = isHighlight ? 'var(--cyan)' : 'var(--text-muted)';
+        
+        html += `
+          <div class="policy-row" style="opacity: ${isHighlight ? 1 : 0.75}">
+            <div class="policy-meta">
+              <span class="policy-name" title="${rule}" style="color: ${color};">${rule}</span>
+              <span class="policy-weight-val">${val.toFixed(3)}</span>
+            </div>
+            <div class="policy-bar-container">
+              <div class="policy-bar-fill" style="width: ${val * 100}%; background: ${isHighlight ? 'linear-gradient(to right, var(--cyan), var(--primary))' : 'var(--border-color)'}"></div>
+            </div>
+          </div>
+        `;
+      }
+      html += `</div></div>`;
+    }
+    
+    document.getElementById('policies-container').innerHTML = html;
+  } catch(e) {
+    document.getElementById('policies-container').innerHTML = '<div class="loading-overlay">Failed to load policies</div>';
+  }
+}
+
+async function runEpoch(epochNum = 1) {
+  document.getElementById('dag-container').innerHTML = '<div class="loading-overlay">Architect decomposing task spec...</div>';
+  try {
+    const r = await fetch(`${API}/api/devguard/generate`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({task_id: selectedTaskId, epoch: epochNum})
+    }).then(res => res.json());
+    
+    activeResult = r;
+    renderDAG(r);
+    selectDAGNode(0);
+    loadPolicies();
+    
+    // Update Telemetry
+    document.getElementById('tel-epoch').textContent = epochNum;
+    const totalVulns = r.audits.reduce((acc, a) => acc + a.findings.length, 0);
+    document.getElementById('tel-vulns').textContent = totalVulns;
+    document.getElementById('tel-vulns').className = totalVulns > 0 ? 'stat-val red' : 'stat-val green';
+    
+    const avgReward = r.telemetry.reduce((acc, t) => acc + t.reward, 0) / r.telemetry.length;
+    document.getElementById('tel-reward').textContent = avgReward.toFixed(1);
+    document.getElementById('tel-reward').className = avgReward > 40 ? 'stat-val cyan' : (avgReward < 0 ? 'stat-val red' : 'stat-val amber');
+    
+    const avgEntropy = r.telemetry.reduce((acc, t) => acc + t.policy_entropy, 0) / r.telemetry.length;
+    document.getElementById('tel-entropy').textContent = avgEntropy.toFixed(2);
+    
+    const totalDebt = r.audits.reduce((acc, a) => acc + a.security_debt_score, 0);
+    document.getElementById('tel-debt').textContent = totalDebt.toFixed(0);
+    document.getElementById('tel-debt').className = totalDebt > 0 ? 'stat-val red' : 'stat-val green';
+    
+  } catch(e) {
+    document.getElementById('dag-container').innerHTML = '<div class="loading-overlay" style="color: var(--red)">Failed to execute step</div>';
+  }
+}
+
+function renderDAG(r) {
+  let html = '';
+  r.dag.forEach((node, idx) => {
+    if (idx > 0) {
+      html += '<div class="dag-line"></div>';
+    }
+    html += `
+      <div class="dag-node" id="node-${node.id}" onclick="selectDAGNode(${idx})">
+        <div class="dag-node-title">${node.title}</div>
+        <div class="dag-node-surface">${node.surface}</div>
+      </div>
+    `;
+  });
+  document.getElementById('dag-container').innerHTML = html;
+}
+
+function selectDAGNode(idx) {
+  if (!activeResult) return;
+  document.querySelectorAll('.dag-node').forEach(el => el.classList.remove('active'));
+  
+  const node = activeResult.dag[idx];
+  const artifact = activeResult.artifacts[idx];
+  const audit = activeResult.audits[idx];
+  
+  const nodeEl = document.getElementById(`node-${node.id}`);
+  if (nodeEl) nodeEl.classList.add('active');
+  
+  document.getElementById('code-node-name').textContent = `${node.title} (Surface: ${node.surface})`;
+  
+  // Code
+  document.getElementById('code-content').innerHTML = `<code>${escapeHTML(artifact.code)}</code>`;
+  
+  // Code Badge
+  const isSecure = audit.findings.length === 0;
+  const badge = document.getElementById('code-security-badge');
+  badge.textContent = isSecure ? 'SECURE' : 'VULNERABLE';
+  badge.className = isSecure ? 'code-badge SECURE' : 'code-badge UNSECURE';
+  
+  document.getElementById('code-explanation-text').textContent = artifact.explanation;
+  
+  // Audit Findings Panel
+  if (isSecure) {
+    document.getElementById('findings-container').innerHTML = `
+      <div class="loading-overlay" style="color: var(--green); flex-direction: column; gap: 8px;">
+        <span style="font-size: 20px; font-weight: 800;">✓ SECURE</span>
+        <span style="font-size: 11px; text-align: center; line-height: 1.4; color: var(--text-muted)">
+          Static AST Scan: 0 vulnerabilities found.<br>
+          Neural RAG Match: ${audit.rag_similarity.toFixed(2)} (Safe range).
+        </span>
+      </div>
+    `;
+  } else {
+    document.getElementById('findings-container').innerHTML = audit.findings.map(f => `
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">${f.vulnerability_class}</span>
+          <span class="finding-severity ${f.severity}">${f.severity}</span>
+        </div>
+        <div class="finding-msg">${f.message}</div>
+        <div class="finding-meta">Line ${f.line_number} // RAG similarity: ${audit.rag_similarity.toFixed(2)}</div>
+      </div>
+    `).join('');
+  }
+}
+
+async function runPPOTrain() {
+  document.getElementById('tel-epoch').textContent = '...';
+  try {
+    const r = await fetch(`${API}/api/devguard/train`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({epochs: 30})
+    }).then(res => res.json());
+    
+    const history = r.history;
+    
+    // Animate the training progress on telemetry and chart sequentially
+    let idx = 0;
+    const interval = setInterval(() => {
+      if (idx >= history.length) {
+        clearInterval(interval);
+        loadPolicies();
+        runEpoch(30); // Show last epoch details in sandbox
+        return;
+      }
+      
+      const step = history[idx];
+      document.getElementById('tel-epoch').textContent = step.epoch;
+      document.getElementById('tel-vulns').textContent = step.vulnerabilities;
+      document.getElementById('tel-vulns').className = step.vulnerabilities > 0 ? 'stat-val red' : 'stat-val green';
+      document.getElementById('tel-reward').textContent = step.avg_reward.toFixed(1);
+      document.getElementById('tel-reward').className = step.avg_reward > 40 ? 'stat-val cyan' : (step.avg_reward < 0 ? 'stat-val red' : 'stat-val amber');
+      
+      const totalDebt = step.total_security_debt;
+      document.getElementById('tel-debt').textContent = totalDebt.toFixed(0);
+      document.getElementById('tel-debt').className = totalDebt > 0 ? 'stat-val red' : 'stat-val green';
+      
+      // Compute proxy entropy for display during train
+      const rulesCount = 21;
+      const proxyEntropy = 1.3 + (step.vulnerabilities * 0.05); 
+      document.getElementById('tel-entropy').textContent = proxyEntropy.toFixed(2);
+      
+      updateChart(history.slice(0, idx + 1));
+      idx++;
+    }, 100);
+    
+  } catch(e) {}
+}
+
+async function resetPolicies() {
+  try {
+    const r = await fetch(`${API}/api/devguard/reset`, {method: 'POST'}).then(res => res.json());
+    if (r.status === 'ok') {
+      loadPolicies();
+      
+      // Reset metrics
+      document.getElementById('tel-epoch').textContent = '—';
+      document.getElementById('tel-vulns').textContent = '—';
+      document.getElementById('tel-vulns').className = 'stat-val';
+      document.getElementById('tel-reward').textContent = '—';
+      document.getElementById('tel-reward').className = 'stat-val';
+      document.getElementById('tel-entropy').textContent = '—';
+      document.getElementById('tel-debt').textContent = '—';
+      document.getElementById('tel-debt').className = 'stat-val';
+      
+      // Reset Chart
+      if (ppoChart) {
+        ppoChart.data.labels = [];
+        ppoChart.data.datasets[0].data = [];
+        ppoChart.data.datasets[1].data = [];
+        ppoChart.update();
+      }
+      
+      document.getElementById('dag-container').innerHTML = `
+        <div style="color: var(--text-muted); text-align: center; font-size: 11px;">
+          Prompt policies reset. Select task spec and execute generation.
+        </div>
+      `;
+      
+      document.getElementById('code-content').innerHTML = `<code># Policies reset to uniform distribution.</code>`;
+      document.getElementById('code-security-badge').textContent = '—';
+      document.getElementById('code-security-badge').className = 'code-badge';
+      document.getElementById('code-explanation-text').textContent = 'Sandbox reset.';
+      document.getElementById('findings-container').innerHTML = `
+        <div style="color: var(--text-muted); text-align: center; padding: 40px 10px;">
+          No audited results available.
+        </div>
+      `;
+    }
+  } catch(e) {}
+}
+
+// Chart.js init
+function initChart() {
+  const ctx = document.getElementById('ppo-chart').getContext('2d');
+  ppoChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: 'Vulnerabilities',
+          data: [],
+          borderColor: '#EF4444',
+          backgroundColor: 'rgba(239, 68, 68, 0.1)',
+          yAxisID: 'y-vuln',
+          borderWidth: 2,
+          tension: 0.15,
+          pointRadius: 1,
+        },
+        {
+          label: 'PPO Reward',
+          data: [],
+          borderColor: '#06B6D4',
+          backgroundColor: 'rgba(6, 182, 212, 0.1)',
+          yAxisID: 'y-reward',
+          borderWidth: 2,
+          tension: 0.15,
+          pointRadius: 1,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          grid: { color: 'rgba(255, 255, 255, 0.04)' },
+          ticks: { color: '#6B7280', font: { size: 9 } }
+        },
+        'y-vuln': {
+          type: 'linear',
+          position: 'left',
+          grid: { color: 'rgba(255, 255, 255, 0.04)' },
+          ticks: { color: '#EF4444', font: { size: 9 } },
+          title: { display: true, text: 'Vulnerabilities Count', color: '#EF4444', font: { size: 9 } }
+        },
+        'y-reward': {
+          type: 'linear',
+          position: 'right',
+          grid: { drawOnChartArea: false },
+          ticks: { color: '#06B6D4', font: { size: 9 } },
+          title: { display: true, text: 'PPO Reward Score', color: '#06B6D4', font: { size: 9 } }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: { color: '#F3F4F6', boxWidth: 12, font: { size: 9 } }
+        }
+      }
+    }
+  });
+}
+
+function updateChart(historySlice) {
+  if (!ppoChart) return;
+  ppoChart.data.labels = historySlice.map(h => h.epoch);
+  ppoChart.data.datasets[0].data = historySlice.map(h => h.vulnerabilities);
+  ppoChart.data.datasets[1].data = historySlice.map(h => h.avg_reward);
+  ppoChart.update();
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>'"]/g, 
+    tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag] || tag)
+  );
+}
+</script>
+</body>
+</html>

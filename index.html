@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRISM & DEVGUARD · JPMC Enterprise Risk Suite</title>
+<!-- Chart.js CDN for PPO training charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#08132B;
+  --navy-light:#0E2145;
+  --blue:#1A56DB;
+  --cyan:#06B6D4;
+  --green:#10B981;
+  --amber:#F59E0B;
+  --red:#EF4444;
+  --bg:#050B16;
+  --card:#0F172A;
+  --border:#1E293B;
+  --text:#F1F5F9;
+  --muted:#64748B
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:13px}
+.header{
+  background:var(--navy);
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  height:56px;
+}
+.logo{font-size:16px;font-weight:800;color:#fff;letter-spacing:0.5px}
+.logo span{color:var(--cyan)}
+
+/* Tab Navigation */
+.tabs{display:flex;gap:4px;height:100%;align-items:center}
+.tab-btn{
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  padding:0 20px;
+  height:100%;
+  cursor:pointer;
+  transition:all 0.2s;
+  display:flex;
+  align-items:center;
+  border-bottom:3px solid transparent;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{
+  color:var(--cyan);
+  border-bottom-color:var(--cyan);
+  background:rgba(6,182,212,0.04);
+}
+
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.bb{background:rgba(26,86,219,.2);color:#60A5FA;border:1px solid rgba(26,86,219,.4)}
+.bw{background:rgba(245,158,11,.15);color:#FCD34D;border:1px solid rgba(245,158,11,.3)}
+.bd{background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.3)}
+.bg{background:rgba(16,185,129,.15);color:#6EE7B7;border:1px solid rgba(16,185,129,.3)}
+
+.layout{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 56px)}
+.sidebar{background:var(--card);border-right:1px solid var(--border);overflow-y:auto;padding:16px}
+.main{overflow-y:auto;padding:20px}
+.ptitle{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.12em;margin-bottom:10px;text-transform:uppercase;margin-top:12px}
+.ptitle:first-child{margin-top:0}
+
+/* Cards & Grid */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.mcard{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:12px;transition:all 0.2s}
+.mcard:hover{border-color:rgba(255,255,255,0.08)}
+.mval{font-size:18px;font-weight:800}.mlbl{font-size:10px;color:var(--muted);margin-top:2px}
+.danger{color:var(--red)}.warn{color:var(--amber)}.ok{color:var(--green)}.cyan{color:var(--cyan)}
+
+.alert{background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.15);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.alert:hover{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+.alert.s5{border-color:rgba(239,68,68,.4)}
+.alert.s4{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.04)}
+.alert.s3{border-color:rgba(6,182,212,.2);background:rgba(6,182,212,.02)}
+.an{font-size:12px;font-weight:700;color:#fff}
+.am{font-size:10px;color:var(--muted);margin-top:2px}
+.ad{font-size:11px;font-weight:700;color:var(--red);float:right}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ct{font-size:13px;font-weight:700;color:#fff}
+.ar{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ar:last-child{border-bottom:none}
+.adn{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.an2{font-size:11px;font-weight:500;flex:1}
+.ac{font-size:11px;font-weight:700}
+.ai{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ai:last-child{border-bottom:none}
+.ap{font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:1px}
+.pi{background:rgba(239,68,68,.15);color:#FCA5A5}
+.pw{background:rgba(245,158,11,.15);color:#FCD34D}
+.pm{background:rgba(100,116,139,.15);color:#94A3B8}
+.at{font-size:12px;line-height:1.5}
+.ao{font-size:10px;color:var(--muted);margin-top:2px}
+
+.evs{font-size:11px;font-family:monospace;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:12px;height:150px;overflow-y:auto}
+.el{padding:2px 0;color:var(--muted)}
+.el .ts{color:rgba(100,116,139,.5)}
+.el.ok .ev{color:var(--green)}.el.warn .ev{color:var(--amber)}.el.err .ev{color:var(--red)}.el.info .ev{color:var(--cyan)}
+
+.irow{display:flex;gap:8px;margin-bottom:8px}
+.irow input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-size:11px;outline:none;transition:border 0.2s}
+.irow input:focus{border-color:var(--blue)}
+.btn{padding:8px 14px;border-radius:6px;border:none;cursor:pointer;font-size:11px;font-weight:700;transition:all 0.2s;white-space:nowrap}
+.btn:hover{opacity:.85}
+.btn-p{background:var(--blue);color:#fff}
+.btn-d{background:var(--red);color:#fff}
+.btn-c{background:var(--cyan);color:#000}
+.btn-w{background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border)}
+.btn-w:hover{background:rgba(255,255,255,0.1)}
+
+.sb{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:11px;color:#A5B4FC;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+.vb{font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px}
+.vw{background:rgba(245,158,11,.15);color:#FCD34D;border:1px solid rgba(245,158,11,.3)}
+.vv{background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.3)}
+.va{background:rgba(16,185,129,.15);color:#6EE7B7;border:1px solid rgba(16,185,129,.3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.loading{text-align:center;color:var(--muted);padding:32px;font-size:12px}
+
+/* DEVGUARD Workbench Specific */
+.task-item{
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+  margin-bottom:8px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.task-item:hover{border-color:rgba(255,255,255,0.08);background:rgba(255,255,255,0.04)}
+.task-item.active{border-color:var(--cyan);background:rgba(6,182,212,0.03)}
+.task-title{font-size:12px;font-weight:700;color:#fff}
+.task-diff{font-size:9px;color:var(--muted);margin-top:2px}
+
+.dag-container{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 0}
+.dag-node{
+  background:var(--navy-light);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 14px;
+  cursor:pointer;
+  transition:all 0.2s;
+  min-width:140px;
+  text-align:center;
+  position:relative;
+}
+.dag-node:hover{border-color:var(--cyan)}
+.dag-node.active{
+  border-color:var(--cyan);
+  box-shadow:0 0 10px rgba(6,182,212,0.15);
+  background:rgba(6,182,212,0.05);
+}
+.dag-node .n-title{font-weight:700;font-size:11px}
+.dag-node .n-surf{font-size:9px;color:var(--cyan);margin-top:2px;font-family:monospace}
+.dag-arrow{color:var(--muted);font-weight:bold;font-size:16px}
+
+.code-workspace{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-bottom:16px}
+.code-editor{
+  background:#020617;
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-family:'Courier New',Courier,monospace;
+  padding:16px;
+  overflow-x:auto;
+  font-size:12px;
+  color:#94A3B8;
+  height:360px;
+}
+.code-secure-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.findings-panel{
+  background:rgba(0,0,0,0.15);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  height:360px;
+  overflow-y:auto;
+}
+.finding-card{
+  background:rgba(239,68,68,0.03);
+  border:1px solid rgba(239,68,68,0.15);
+  border-radius:8px;
+  padding:10px;
+  margin-bottom:10px;
+}
+.finding-card.CRITICAL{border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.05)}
+.finding-card.HIGH{border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.03)}
+.finding-card .f-class{font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:space-between}
+.finding-card .f-msg{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+.weight-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-family:monospace;font-size:11px}
+.weight-bar-bg{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;flex:1;margin:0 10px;max-width:120px}
+.weight-bar-fill{height:100%;background:var(--cyan);border-radius:2px}
+
+.chart-container{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  height:260px;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">PRISM, DEVGUARD <span>&</span> KUBEGUARD</div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-prism" onclick="switchTab('prism')">PRISM Credit Monitor</button>
+    <button class="tab-btn" id="tab-devguard" onclick="switchTab('devguard')">DEVGUARD Code Securer</button>
+    <button class="tab-btn" id="tab-kubeguard" onclick="switchTab('kubeguard')">KUBEGUARD Cockpit</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span><span class="dot"></span><span style="font-size:11px;color:var(--muted)">Active Security Policies</span></span>
+    <span class="badge bb">JPMC Innovation Week 2026</span>
+  </div>
+</div>
+
+<!-- ==================== PRISM TAB VIEW ==================== -->
+<div class="layout" id="prism-view">
+  <div class="sidebar">
+    <div class="ptitle">Portfolio Summary</div>
+    <div class="mgrid" id="metrics">
+      <div class="mcard"><div class="mval">—</div><div class="mlbl">Loading...</div></div>
+    </div>
+
+    <div class="ptitle">Active Stress Signals</div>
+    <div id="alerts"><div class="loading">Scanning portfolio...</div></div>
+
+    <div class="ptitle" style="margin-top:16px">Demo Controller</div>
+    <div class="irow"><input id="bid" placeholder="Borrower ID" value="BRWR_000065"></div>
+    <div class="irow">
+      <input id="dscr" type="number" step="0.01" placeholder="New DSCR" value="0.61">
+      <button class="btn btn-d" onclick="injectStress()">Inject Stress</button>
+    </div>
+    <button class="btn btn-c" style="width:100%;margin-bottom:6px" onclick="runScan()">Run Portfolio Scan</button>
+  </div>
+
+  <div class="main">
+    <div id="dp">
+      <div class="card" style="border-color:rgba(6,182,212,.2)">
+        <div class="loading" style="padding:60px">
+          <div style="font-size:16px;color:var(--cyan);margin-bottom:6px;font-weight:700">PRISM Engine Loaded</div>
+          <div>Select an active stress alert or inject a custom stress DSCR to run the 5-agent consensus cycle.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Live consensus event stream</div><span class="badge bb" id="ec">0 events</span></div>
+      <div class="evs" id="evs"><div class="el info"><span class="ev">system</span> PRISM initialized successfully. Listening on port 8000.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DEVGUARD TAB VIEW ==================== -->
+<div class="layout" id="devguard-view" style="display:none">
+  <div class="sidebar">
+    <div class="ptitle">Coding Specification Challenges</div>
+    <div id="devguard-tasks"><div class="loading">Loading tasks...</div></div>
+    
+    <div class="ptitle" style="margin-top:16px">Execution Panel</div>
+    <button class="btn btn-p" style="width:100%;margin-bottom:8px" onclick="runDevguardGenerate()">Run 1 Epoch (Code & Audit)</button>
+    <button class="btn btn-c" style="width:100%;margin-bottom:8px" onclick="runDevguardTrain()">Run 30-Epoch PPO Train</button>
+    <button class="btn btn-w" style="width:100%;margin-bottom:12px" onclick="resetDevguardPolicy()">Reset Prompt Policies</button>
+    
+    <div class="ptitle">Active Prompt-Policy Weights</div>
+    <div id="policy-weights" style="background:rgba(0,0,0,0.15);border:1px solid var(--border);border-radius:8px;padding:10px">
+      <div class="loading">Loading policies...</div>
+    </div>
+  </div>
+  
+  <div class="main">
+    <!-- Architect Decomposition DAG -->
+    <div class="card">
+      <div class="ch">
+        <div class="ct">Architect Agent: Dependency Decomposition (DAG)</div>
+        <span class="badge bb" id="active-task-label">Select Task</span>
+      </div>
+      <div class="dag-container" id="dag-container">
+        <div style="color:var(--muted)">Execute task to construct subtask nodes</div>
+      </div>
+    </div>
+    
+    <!-- Code Workbench -->
+    <div class="code-workspace">
+      <!-- Coder editor -->
+      <div class="card" style="padding:12px;margin-bottom:0;display:flex;flex-direction:column">
+        <div class="code-secure-header">
+          <div class="ct" id="selected-node-title">Coder Agent Workspace</div>
+          <span class="badge bg" id="secure-indicator">—</span>
+        </div>
+        <pre class="code-editor" id="code-display"><code># Source code generated by frozen-weight Coder Agent
+# Guided by the active prompt policy weights for the selected surface.
+# Select a node in the DAG to view its code and symbolic/neural auditor critique.</code></pre>
+      </div>
+      
+      <!-- Auditor criticisms -->
+      <div class="findings-panel">
+        <div class="ch" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div class="ct">Auditor Agent: Security Gate Critic</div>
+        </div>
+        <div id="findings-container">
+          <div style="color:var(--muted);text-align:center;padding:40px 10px">No code audited yet. Run code generation above.</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- PPO Convergence Graph -->
+    <div class="g2">
+      <div class="card" style="margin-bottom:0">
+        <div class="ch">
+          <div class="ct">PPO Telemetry & Reinforcement Learning Rewards</div>
+        </div>
+        <div class="mgrid" style="margin-bottom:0">
+          <div class="mcard"><div class="mval" id="rl-epoch">—</div><div class="mlbl">Epoch</div></div>
+          <div class="mcard"><div class="mval" id="rl-vulns">—</div><div class="mlbl">Vulnerabilities</div></div>
+          <div class="mcard"><div class="mval cyan" id="rl-reward">—</div><div class="mlbl">Avg PPO Reward</div></div>
+          <div class="mcard"><div class="mval warn" id="rl-debt">—</div><div class="mlbl">Security Debt</div></div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="ppoChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== KUBEGUARD TAB VIEW ==================== -->
+<div class="layout" id="kubeguard-view" style="display:none">
+  <div class="sidebar">
+    <div class="ptitle">Kubernetes Namespaces</div>
+    <div id="kube-namespaces" style="display:flex; flex-direction:column; gap:8px;">
+      <div class="loading">Loading namespaces...</div>
+    </div>
+    
+    <div class="ptitle" style="margin-top:16px">Diagnostic Runbook</div>
+    <button class="btn btn-p" style="width:100%;margin-bottom:8px" onclick="runKubeDiagnose()">Run Agent Diagnostics</button>
+    <button class="btn btn-w" style="width:100%;margin-bottom:12px" onclick="resetKubeCluster()">Reset Cluster Mock</button>
+    
+    <div class="ptitle">Target Namespace Info</div>
+    <div id="kube-ns-info" style="background:rgba(0,0,0,0.15);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:11px;line-height:1.6">
+      Select a namespace on the list to inspect resources.
+    </div>
+  </div>
+  
+  <div class="main" style="display:flex; flex-direction:column; gap:16px; overflow-y:auto;">
+    <!-- Namespace Pod list -->
+    <div class="card">
+      <div class="ch">
+        <div class="ct">Active Pod Allocations</div>
+        <span class="badge bb" id="kube-active-ns-label">Select Namespace</span>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px;" id="kube-pods-container">
+        <div style="color:var(--muted); padding:20px;">Select a namespace to list pods.</div>
+      </div>
+    </div>
+    
+    <!-- Code Sandbox and diagnostics -->
+    <div class="code-workspace">
+      <!-- Diagnostic Log Console -->
+      <div class="card" style="padding:12px;margin-bottom:0;display:flex;flex-direction:column">
+        <div class="code-secure-header">
+          <div class="ct">KubeGuard Diagnostic Console</div>
+          <span class="badge bg" id="kube-verdict-badge">—</span>
+        </div>
+        <div class="evs" id="kube-console-logs" style="height:300px; font-family:monospace; background:rgba(0,0,0,0.3); padding:12px; overflow-y:auto; color:#94A3B8;">
+          No active diagnostics session. Select namespace and click "Run Agent Diagnostics" to start multi-agent analysis.
+        </div>
+      </div>
+      
+      <!-- Remediation card -->
+      <div class="findings-panel" style="height:auto; min-height:300px; display:flex; flex-direction:column;">
+        <div class="ch" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div class="ct">Proposed Remediation Action</div>
+        </div>
+        <div id="kube-remediation-container" style="flex:1; display:flex; flex-direction:column; gap:10px;">
+          <div style="color:var(--muted);text-align:center;padding:40px 10px">Diagnostics must be executed to compile recommended remediation steps.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:8000';
+let ec = 0;
+let devguardTasks = [];
+let selectedTaskId = "ledger_ingestion";
+let activeDevguardResult = null;
+let ppoChart = null;
+
+// Tab switcher
+function switchTab(tab) {
+  document.getElementById('tab-prism').classList.toggle('active', tab === 'prism');
+  document.getElementById('tab-devguard').classList.toggle('active', tab === 'devguard');
+  document.getElementById('tab-kubeguard').classList.toggle('active', tab === 'kubeguard');
+  document.getElementById('prism-view').style.display = tab === 'prism' ? 'grid' : 'none';
+  document.getElementById('devguard-view').style.display = tab === 'devguard' ? 'grid' : 'none';
+  document.getElementById('kubeguard-view').style.display = tab === 'kubeguard' ? 'grid' : 'none';
+  
+  if (tab === 'devguard') {
+    loadDevguardTasks();
+    loadDevguardPolicy();
+    initPPOChart();
+  } else if (tab === 'kubeguard') {
+    loadKubeNamespaces();
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PRISM Credit Risk Methods
+// ══════════════════════════════════════════════════════════════════════════════
+
+async function loadSummary() {
+  try {
+    const d = await fetch(API+'/api/portfolio/summary').then(r=>r.json());
+    document.getElementById('metrics').innerHTML = `
+      <div class="mcard"><div class="mval">${d.total_borrowers.toLocaleString()}</div><div class="mlbl">Borrowers</div></div>
+      <div class="mcard"><div class="mval">$${(d.total_exposure_mm/1000).toFixed(1)}B</div><div class="mlbl">Exposure</div></div>
+      <div class="mcard"><div class="mval danger">${d.dscr_breaches}</div><div class="mlbl">Breaches</div></div>
+      <div class="mcard"><div class="mval warn">${d.dscr_warnings}</div><div class="mlbl">Warnings</div></div>`;
+  } catch(e) {}
+}
+
+async function loadAlerts() {
+  try {
+    const d = await fetch(API+'/api/portfolio/alerts?severity_min=3&limit=12').then(r=>r.json());
+    document.getElementById('alerts').innerHTML = d.alerts.map(a=>`
+      <div class="alert s${a.severity}" onclick="triggerBorrower('${a.borrower_id}')">
+        <div class="ad">DSCR ${a.current_dscr.toFixed(2)}</div>
+        <div class="an">${a.company_name}</div>
+        <div class="am">${a.sector_code} · $${a.loan_size_mm.toFixed(0)}M · Sev ${a.severity}/5</div>
+      </div>`).join('') || '<div class="loading">No alerts</div>';
+  } catch(e) {
+    document.getElementById('alerts').innerHTML = '<div class="loading" style="font-size:11px">Start API: uvicorn api_server:app --port 8000</div>';
+  }
+}
+
+async function injectStress() {
+  const bid = document.getElementById('bid').value.trim();
+  const dscr = parseFloat(document.getElementById('dscr').value);
+  if (!bid || isNaN(dscr)) return;
+  addEvent('info', `inject ${bid} DSCR→${dscr}`);
+  showLoading(bid, dscr);
+  try {
+    const d = await fetch(API+'/api/workflow/inject-stress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({borrower_id:bid,new_dscr:dscr})}).then(r=>r.json());
+    renderDecision(d);
+    loadAlerts();
+  } catch(e) { addEvent('err','API error: '+e.message); }
+}
+
+function triggerBorrower(bid) {
+  document.getElementById('bid').value = bid;
+  injectStress();
+}
+
+async function runScan() {
+  addEvent('info','Portfolio scan — severity >= 4');
+  document.getElementById('dp').innerHTML='<div class="card"><div class="loading">Scanning 500 borrowers across 18 sectors...</div></div>';
+  try {
+    const d = await fetch(API+'/api/workflow/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({severity_min:4,max_decisions:2})}).then(r=>r.json());
+    if (d.decisions?.length) renderDecision(d.decisions[0]);
+    addEvent('ok',`Scan done: ${d.decisions_processed} decisions`);
+  } catch(e) { addEvent('err','Scan failed: '+e.message); }
+}
+
+function showLoading(bid, dscr) {
+  document.getElementById('dp').innerHTML=`<div class="card" style="border-color:rgba(6,182,212,.3)"><div class="loading"><div style="color:var(--cyan);font-size:15px;font-weight:700">Running 5-agent credit consensus...</div><div style="margin-top:8px">${bid} · DSCR injected: ${dscr}</div><div style="margin-top:6px;font-size:11px">Scanner → Counterparty + Contagion + Compliance (parallel) → Action Planner</div></div></div>`;
+}
+
+function renderDecision(d) {
+  const vc = {WARN:'vw',VETO:'vv',APPROVE:'va'}[d.risk_verdict]||'va';
+  const bc = d.risk_verdict==='VETO'?'rgba(239,68,68,.4)':d.risk_verdict==='WARN'?'rgba(245,158,11,.3)':'rgba(16,185,129,.3)';
+
+  const agents = [
+    {name:'Stress scanner',conv:d.stress?.conviction,color:'#EF4444'},
+    {name:'Counterparty analyst',conv:d.fundamental?.conviction,color:'#7C3AED'},
+    {name:'Sector contagion',conv:d.contagion?.conviction,color:'#F59E0B'},
+    {name:'Compliance',conv:d.compliance?(d.compliance.verdict==='PASS'?0.94:0.88):null,color:'#06B6D4'},
+    {name:'Action planner',conv:d.action_plan?d.action_plan.risk_score/100:null,color:'#10B981'},
+  ];
+
+  const actHtml = d.action_plan?.actions?.map(a=>`
+    <div class="ai">
+      <span class="ap ${a.priority==='IMMEDIATE'?'pi':a.priority==='THIS_WEEK'?'pw':'pm'}">${a.priority.replace('_',' ')}</span>
+      <div><div class="at">${a.action}</div><div class="ao">${a.owner} · ${a.deadline}</div></div>
+    </div>`).join('')||'<div style="color:var(--muted);font-size:12px">No actions generated</div>';
+
+  const dc = d.stress?.dscr<0.75?'danger':d.stress?.dscr<0.9?'warn':'ok';
+
+  document.getElementById('dp').innerHTML=`
+    <div class="card" style="border-color:${bc}">
+      <div class="ch">
+        <div>
+          <div class="ct" style="font-size:15px">${d.company_name}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">${d.sector_name} · ${d.decision_id} · ${d.total_latency_ms}ms · ${d.total_tool_calls} tool calls</div>
+        </div>
+        <span class="vb ${vc}">${d.risk_verdict}</span>
+      </div>
+      <div class="mgrid" style="margin-bottom:0">
+        <div class="mcard"><div class="mval ${dc}">${d.stress?.dscr?.toFixed(3)??'—'}</div><div class="mlbl">DSCR (0.75× limit)</div></div>
+        <div class="mcard"><div class="mval">${d.fundamental?.credit_score?.toFixed(0)??'—'}/100 ${d.fundamental?.rating??''}</div><div class="mlbl">Credit score</div></div>
+        <div class="mcard"><div class="mval warn">${(d.consensus_score*100).toFixed(0)}%</div><div class="mlbl">Agent consensus</div></div>
+        <div class="mcard"><div class="mval">${d.action_plan?.risk_score?.toFixed(0)??'—'}/100</div><div class="mlbl">Risk score</div></div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div class="ct">Agent verdicts</div><span class="badge bb">${(d.consensus_score*100).toFixed(0)}% consensus</span></div>
+        ${agents.map(a=>`<div class="ar"><div class="adn" style="background:${a.color}"></div><div class="an2">${a.name}</div>${a.conv!=null?`<div class="ac" style="color:${a.color}">${(a.conv*100).toFixed(0)}%</div>`:'<div style="color:var(--muted);font-size:12px">—</div>'}</div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Compliance Gate</div><span class="badge ${d.compliance?.verdict==='PASS'?'bg':d.compliance?.verdict==='WARN'?'bw':'bd'}">${d.compliance?.verdict??'—'}</span></div>
+        ${(d.compliance?.policy_flags??[]).map(f=>`<div style="font-size:11px;color:var(--muted);padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)">${f}</div>`).join('')||'<div style="font-size:11px;color:var(--green)">All limits within policy</div>'}
+        ${d.contagion?`<div style="margin-top:8px;font-size:11px;color:var(--amber)">${d.contagion.affected_count} contagion peers · $${d.contagion.total_exposure_mm.toLocaleString()}M secondary exposure</div>`:''}
+        ${d.action_plan?.scenario_200bps_mm>0?`<div style="margin-top:4px;font-size:11px;color:var(--red)">+200bps shock: $${d.action_plan.scenario_200bps_mm.toLocaleString()}M new breach</div>`:''}
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Recommended credit actions</div><span class="badge bw">${d.action_plan?.action_count??0} actions</span></div>
+      ${actHtml}
+    </div>
+    ${d.action_plan?.executive_summary?`<div class="card"><div class="ch"><div class="ct">Executive credit memo</div></div><div class="sb">${d.action_plan.executive_summary}</div></div>`:''}
+  `;
+  addEvent('ok',`${d.company_name} → ${d.risk_verdict} · score ${d.fundamental?.credit_score?.toFixed(0)??'?'}/100 · ${d.total_latency_ms}ms`);
+}
+
+function addEvent(type, msg) {
+  const el = document.getElementById('evs');
+  const ts = new Date().toTimeString().slice(0,8);
+  el.innerHTML += `<div class="el ${type}"><span class="ts">${ts}</span> <span class="ev">${type}</span> ${msg}</div>`;
+  el.scrollTop = el.scrollHeight;
+  document.getElementById('ec').textContent = `${++ec} events`;
+}
+
+function connectSSE() {
+  const es = new EventSource(API+'/api/events');
+  es.onmessage = e => {
+    const d = JSON.parse(e.data);
+    const t = d.type==='decision_complete'?'ok':d.type==='agent_error'?'err':'info';
+    const info = Object.entries(d).filter(([k])=>!['ts','type'].includes(k)).map(([k,v])=>`${k}:${JSON.stringify(v)}`).join(' ').slice(0,80);
+    addEvent(t, `[${d.type}] ${info}`);
+  };
+  es.onerror = () => setTimeout(connectSSE, 3000);
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// DEVGUARD Code Securer Methods
+// ══════════════════════════════════════════════════════════════════════════════
+
+async function loadDevguardTasks() {
+  try {
+    const d = await fetch(API+'/api/devguard/tasks').then(r=>r.json());
+    devguardTasks = d.tasks;
+    document.getElementById('devguard-tasks').innerHTML = devguardTasks.map(t=>`
+      <div class="task-item ${t.id === selectedTaskId ? 'active' : ''}" id="task-${t.id}" onclick="selectDevguardTask('${t.id}')">
+        <div class="task-title">${t.title}</div>
+        <div class="task-diff">${t.difficulty} · ${t.id.replace('_',' ').toUpperCase()}</div>
+      </div>`).join('');
+    
+    // Set active task label
+    const t = devguardTasks.find(x=>x.id === selectedTaskId);
+    if (t) document.getElementById('active-task-label').textContent = t.title;
+  } catch(e) {}
+}
+
+function selectDevguardTask(id) {
+  selectedTaskId = id;
+  document.querySelectorAll('.task-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('task-'+id).classList.add('active');
+  const t = devguardTasks.find(x=>x.id === id);
+  if (t) document.getElementById('active-task-label').textContent = t.title;
+}
+
+async function loadDevguardPolicy() {
+  try {
+    const d = await fetch(API+'/api/devguard/policy').then(r=>r.json());
+    let html = '';
+    
+    const keyRules = {
+      "SURFACE_AUTH_Z": "no_secrets_in_code",
+      "SURFACE_DATA_PERSIST": "parameterized_queries",
+      "SURFACE_NET_IO": "ssrf_url_whitelisting",
+      "SURFACE_CORE_LOGIC": "secure_cryptographic_hashes"
+    };
+    
+    for (const surface in d.weights) {
+      html += `<div style="font-weight:700;margin-top:6px;font-size:10px;color:var(--text)">${surface}</div>`;
+      for (const rule in d.weights[surface]) {
+        const val = d.weights[surface][rule];
+        const isKey = keyRules[surface] === rule;
+        const color = isKey ? 'var(--cyan)' : 'var(--muted)';
+        html += `
+          <div class="weight-row" style="color:${color}">
+            <div style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${rule}">${rule}</div>
+            <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:${val*100}%; background:${color}"></div></div>
+            <div style="width:35px;text-align:right">${val.toFixed(2)}</div>
+          </div>`;
+      }
+    }
+    document.getElementById('policy-weights').innerHTML = html;
+  } catch(e) {}
+}
+
+async function runDevguardGenerate(epoch = 1) {
+  document.getElementById('dag-container').innerHTML = '<div class="loading">Architect decomposing task specifications...</div>';
+  try {
+    const d = await fetch(API+'/api/devguard/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({task_id: selectedTaskId, epoch: epoch})
+    }).then(r=>r.json());
+    
+    activeDevguardResult = d;
+    renderDAG(d);
+    selectDAGNode(0);
+    loadDevguardPolicy();
+    
+    // Update Telemetry metrics
+    document.getElementById('rl-epoch').textContent = epoch;
+    const totalVulns = d.audits.reduce((acc, a) => acc + a.findings.length, 0);
+    document.getElementById('rl-vulns').textContent = totalVulns;
+    if (totalVulns > 0) {
+      document.getElementById('rl-vulns').className = 'mval danger';
+    } else {
+      document.getElementById('rl-vulns').className = 'mval ok';
+    }
+    
+    const avgReward = d.telemetry.reduce((acc, t) => acc + t.reward, 0) / d.telemetry.length;
+    document.getElementById('rl-reward').textContent = avgReward.toFixed(1);
+    document.getElementById('rl-reward').className = avgReward > 40 ? 'mval ok' : (avgReward < 0 ? 'mval danger' : 'mval warn');
+    
+    const totalDebt = d.audits.reduce((acc, a) => acc + a.security_debt_score, 0);
+    document.getElementById('rl-debt').textContent = totalDebt.toFixed(0);
+    document.getElementById('rl-debt').className = totalDebt > 0 ? 'mval danger' : 'mval ok';
+    
+  } catch(e) {
+    document.getElementById('dag-container').innerHTML = '<div style="color:var(--red);text-align:center;padding:20px">Generation failed</div>';
+  }
+}
+
+function renderDAG(d) {
+  let html = '';
+  d.dag.forEach((node, idx) => {
+    if (idx > 0) html += '<div class="dag-arrow">→</div>';
+    html += `
+      <div class="dag-node" id="node-${node.id}" onclick="selectDAGNode(${idx})">
+        <div class="n-title">${node.title}</div>
+        <div class="n-surf">${node.surface}</div>
+      </div>`;
+  });
+  document.getElementById('dag-container').innerHTML = html;
+}
+
+function selectDAGNode(idx) {
+  if (!activeDevguardResult) return;
+  document.querySelectorAll('.dag-node').forEach(el=>el.classList.remove('active'));
+  
+  const node = activeDevguardResult.dag[idx];
+  const artifact = activeDevguardResult.artifacts[idx];
+  const audit = activeDevguardResult.audits[idx];
+  
+  const el = document.getElementById('node-'+node.id);
+  if (el) el.classList.add('active');
+  
+  document.getElementById('selected-node-title').textContent = `${node.title} Workspace`;
+  
+  // Show Code
+  document.getElementById('code-display').innerHTML = `<code>${escapeHTML(artifact.code)}</code>`;
+  
+  // Update secure badge
+  const isSecure = audit.findings.length === 0;
+  const badge = document.getElementById('secure-indicator');
+  badge.textContent = isSecure ? 'SECURE' : 'UNSECURE';
+  badge.className = isSecure ? 'badge bg' : 'badge bd';
+  
+  // Show Findings
+  if (audit.findings.length === 0) {
+    document.getElementById('findings-container').innerHTML = `
+      <div class="loading" style="color:var(--green)">
+        <div style="font-size:14px;font-weight:700">✓ Audit Passed</div>
+        <div style="margin-top:6px;font-size:11px">Semgrep: 0 Flaws<br>RAG Cosine Similarity: ${audit.rag_similarity.toFixed(2)} (Secure)</div>
+      </div>`;
+  } else {
+    document.getElementById('findings-container').innerHTML = audit.findings.map(f=>`
+      <div class="finding-card ${f.severity}">
+        <div class="f-class">
+          <span class="warn">${f.vulnerability_class}</span>
+          <span class="badge ${f.severity==='CRITICAL'?'bd':f.severity==='HIGH'?'bw':'bb'}">${f.severity}</span>
+        </div>
+        <div class="f-msg">${f.message}</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:4px">Line ${f.line_number} · RAG score: ${audit.rag_similarity.toFixed(2)}</div>
+      </div>`).join('');
+  }
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>'"]/g, 
+    tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag] || tag)
+  );
+}
+
+// Simulated Training Loop
+async function runDevguardTrain() {
+  document.getElementById('rl-epoch').textContent = '...';
+  try {
+    const d = await fetch(API+'/api/devguard/train', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({epochs: 30})
+    }).then(r=>r.json());
+    
+    const history = d.history;
+    
+    // Animate epochs sequential updates on the dashboard to look premium and active
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i >= history.length) {
+        clearInterval(interval);
+        // Refresh policies weight store at the end
+        loadDevguardPolicy();
+        // Load the last epoch details into editor
+        runDevguardGenerate(30);
+        return;
+      }
+      
+      const step = history[i];
+      document.getElementById('rl-epoch').textContent = step.epoch;
+      document.getElementById('rl-vulns').textContent = step.vulnerabilities;
+      document.getElementById('rl-vulns').className = step.vulnerabilities > 0 ? 'mval danger' : 'mval ok';
+      document.getElementById('rl-reward').textContent = step.avg_reward.toFixed(1);
+      document.getElementById('rl-reward').className = step.avg_reward > 40 ? 'mval ok' : (step.avg_reward < 0 ? 'mval danger' : 'mval warn');
+      document.getElementById('rl-debt').textContent = step.total_security_debt.toFixed(0);
+      document.getElementById('rl-debt').className = step.total_security_debt > 0 ? 'mval danger' : 'mval ok';
+      
+      // Push step values into PPO chart
+      updatePPOChart(history.slice(0, i+1));
+      i++;
+    }, 120);
+    
+  } catch(e) {}
+}
+
+async function resetDevguardPolicy() {
+  try {
+    await fetch(API+'/api/devguard/policy'); // reload/reset happens during train endpoint or custom logic
+    loadDevguardPolicy();
+  } catch(e) {}
+}
+
+// Chart.js configuration
+function initPPOChart() {
+  if (ppoChart) return;
+  const ctx = document.getElementById('ppoChart').getContext('2d');
+  ppoChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: 'Vulnerabilities',
+          data: [],
+          borderColor: '#EF4444',
+          backgroundColor: 'rgba(239, 68, 68, 0.1)',
+          yAxisID: 'y',
+          tension: 0.1,
+          borderWidth: 2
+        },
+        {
+          label: 'Avg PPO Reward',
+          data: [],
+          borderColor: '#06B6D4',
+          backgroundColor: 'rgba(6, 182, 212, 0.1)',
+          yAxisID: 'y1',
+          tension: 0.1,
+          borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          grid: {color: '#1E293B'},
+          ticks: {color: '#64748B', font: {size: 9}}
+        },
+        y: {
+          type: 'linear',
+          display: true,
+          position: 'left',
+          grid: {color: '#1E293B'},
+          ticks: {color: '#EF4444', font: {size: 9}},
+          title: {display: true, text: 'Vulnerabilities', color: '#EF4444', font: {size: 9}}
+        },
+        y1: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+          grid: {drawOnChartArea: false},
+          ticks: {color: '#06B6D4', font: {size: 9}},
+          title: {display: true, text: 'Reward', color: '#06B6D4', font: {size: 9}}
+        }
+      },
+      plugins: {
+        legend: {
+          labels: {color: '#F1F5F9', boxWidth: 10, font: {size: 9}}
+        }
+      }
+    }
+  });
+}
+
+function updatePPOChart(historySlice) {
+  if (!ppoChart) return;
+  ppoChart.data.labels = historySlice.map(h => h.epoch);
+  ppoChart.data.datasets[0].data = historySlice.map(h => h.vulnerabilities);
+  ppoChart.data.datasets[1].data = historySlice.map(h => h.avg_reward);
+  ppoChart.update();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// KUBEGUARD Kubernetes Cockpit Methods
+// ══════════════════════════════════════════════════════════════════════════════
+
+let kubeNamespaces = [];
+let selectedKubeNamespace = "ledger-prod";
+let activeKubeReport = null;
+
+async function loadKubeNamespaces() {
+  try {
+    const r = await fetch(API+'/api/kubeguard/namespaces').then(res => res.json());
+    kubeNamespaces = r.namespaces;
+    document.getElementById('kube-namespaces').innerHTML = kubeNamespaces.map(ns => {
+      const color = ns.status === 'HEALTHY' ? 'var(--green)' : (ns.status === 'WARNING' ? 'var(--amber)' : 'var(--red)');
+      return `
+        <div class="task-item ${ns.name === selectedKubeNamespace ? 'active' : ''}" id="ns-${ns.name}" onclick="selectKubeNamespace('${ns.name}')">
+          <div class="task-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>${ns.name}</span>
+            <span class="dot" style="background:${color}; animation:none; width:6px; height:6px;"></span>
+          </div>
+          <div class="task-diff">Pods: ${ns.pods_used}/${ns.pods_limit} | Mem: ${ns.mem_used.toFixed(1)}/${ns.mem_limit} GB</div>
+        </div>
+      `;
+    }).join('');
+    
+    selectKubeNamespace(selectedKubeNamespace);
+  } catch(e) {}
+}
+
+async function selectKubeNamespace(name) {
+  selectedKubeNamespace = name;
+  document.querySelectorAll('#kube-namespaces .task-item').forEach(el => el.classList.remove('active'));
+  const activeEl = document.getElementById(`ns-${name}`);
+  if (activeEl) activeEl.classList.add('active');
+  
+  document.getElementById('kube-active-ns-label').textContent = name.toUpperCase();
+  
+  try {
+    const d = await fetch(API+`/api/kubeguard/namespace/${name}`).then(res => res.json());
+    const ns = d.namespace;
+    
+    // Sidebar details
+    document.getElementById('kube-ns-info').innerHTML = `
+      <div style="margin-bottom:6px;"><strong>CPU Allocated:</strong> ${ns.cpu_used}/${ns.cpu_limit} Cores</div>
+      <div style="margin-bottom:6px;"><strong>Memory Allocated:</strong> ${ns.mem_used}/${ns.mem_limit} GB</div>
+      <div style="margin-bottom:6px;"><strong>Pods Count:</strong> ${ns.pods_used}/${ns.pods_limit} pods</div>
+      <div><strong>Status:</strong> <span class="${ns.status === 'HEALTHY' ? 'ok' : (ns.status === 'WARNING' ? 'warn' : 'danger')}">${ns.status}</span></div>
+    `;
+    
+    // Pods list
+    document.getElementById('kube-pods-container').innerHTML = d.pods.map(p => {
+      const isRun = p.status === 'Running';
+      const statusColor = isRun ? 'bg' : 'bd';
+      const warningBadge = p.events.length > 0 ? `<span class="badge bd" style="padding:1px 5px; font-size:8px; margin-top:2px;">${p.events.length} Warnings</span>` : '';
+      return `
+        <div class="mcard" style="padding:12px; display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="color:#fff; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px;">${p.name}</strong>
+            <span class="badge ${statusColor}">${p.status}</span>
+          </div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.4;">
+            <div>Limits: CPU ${p.cpu_limit} | Mem ${p.mem_limit}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3px;">
+              <span>Restarts: ${p.restarts}</span>
+              ${warningBadge}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('') || '<div style="color:var(--muted); padding:10px;">No pods found in namespace</div>';
+  } catch(e) {}
+}
+
+async function runKubeDiagnose() {
+  const consoleEl = document.getElementById('kube-console-logs');
+  consoleEl.innerHTML = '<div style="color:var(--cyan);">[system] KubeGuard diagnostic runbook starting...</div>';
+  
+  try {
+    const r = await fetch(API+'/api/kubeguard/diagnose', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({namespace: selectedKubeNamespace})
+    }).then(res => res.json());
+    
+    activeKubeReport = r;
+    
+    // Animate log display in console
+    consoleEl.innerHTML = '';
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i >= r.agent_logs.length) {
+        clearInterval(interval);
+        renderRemediation(r);
+        return;
+      }
+      const line = r.agent_logs[i];
+      let color = '#94A3B8';
+      if (line.includes('Scanner:')) color = '#06B6D4';
+      if (line.includes('EventAgent:')) color = '#F59E0B';
+      if (line.includes('RemediationAgent:')) color = '#10B981';
+      if (line.includes('Gatekeeper:')) color = '#A855F7';
+      if (line.includes('[REJECT]')) color = '#EF4444';
+      
+      consoleEl.innerHTML += `<div style="padding:2px 0; color:${color};">[system] ${line}</div>`;
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+      i++;
+    }, 120);
+    
+    // Update status badge
+    const badge = document.getElementById('kube-verdict-badge');
+    badge.textContent = r.verdict;
+    badge.className = `badge ${r.verdict === 'OK' ? 'bg' : 'bd'}`;
+    
+  } catch(e) {
+    consoleEl.innerHTML += '<div style="color:var(--red);">[system] Diagnostics run failed.</div>';
+  }
+}
+
+function renderRemediation(r) {
+  const container = document.getElementById('kube-remediation-container');
+  if (!r.suggested_remediation) {
+    container.innerHTML = `
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px; color:var(--green);">
+        <div style="font-size:14px; font-weight:800; margin-bottom:4px;">No Remediation Required</div>
+        <div style="font-size:11px; color:var(--muted)">All cluster checks passed successfully. Namespace complies with runtime policies.</div>
+      </div>
+    `;
+    return;
+  }
+  
+  const action = r.suggested_remediation;
+  container.innerHTML = `
+    <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:8px; padding:12px;">
+      <div style="font-weight:700; color:#fff; font-size:12px; margin-bottom:4px;">${action.title}</div>
+      <div style="font-size:10px; color:var(--muted); line-height:1.4; margin-bottom:8px;">${action.description}</div>
+      <span class="badge ${action.requires_approval ? 'bw' : 'bb'}">${action.remediation_type}</span>
+    </div>
+    
+    <div style="flex:1; display:flex; flex-direction:column; border:1px solid var(--border); border-radius:8px; overflow:hidden; font-family:monospace; font-size:10px; margin-top:8px;">
+      <div style="background:rgba(255,255,255,0.03); border-bottom:1px solid var(--border); padding:6px 12px; color:var(--muted); font-size:9px;">REMEDIATION YAML PATCH</div>
+      <pre style="flex:1; padding:10px; overflow:auto; background:#020617; color:#A5B4FC; margin:0; line-height:1.4; max-height:180px;">${action.yaml_patch}</pre>
+    </div>
+    
+    <button class="btn btn-c" style="width:100%; margin-top:8px;" onclick="applyRemediation('${action.action_id}')">
+      ${action.requires_approval ? 'Request Exception & Apply Fix' : 'Apply Policy-Compliant Fix'}
+    </button>
+  `;
+}
+
+async function applyRemediation(actionId) {
+  try {
+    const res = await fetch(API+'/api/kubeguard/remediate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({namespace: selectedKubeNamespace, action_id: actionId})
+    }).then(res => res.json());
+    
+    alert(res.message);
+    
+    // Refresh namespaces and pods
+    await loadKubeNamespaces();
+    
+    // Reset diagnostics state
+    document.getElementById('kube-verdict-badge').textContent = 'OK';
+    document.getElementById('kube-verdict-badge').className = 'badge bg';
+    document.getElementById('kube-console-logs').innerHTML = '<div style="color:var(--green);">[system] Remediation applied successfully. Diagnostic state cleared. Namespace health restored.</div>';
+    document.getElementById('kube-remediation-container').innerHTML = '<div style="color:var(--muted);text-align:center;padding:40px 10px">Diagnostics must be executed to compile recommended remediation steps.</div>';
+    
+  } catch(e) {
+    alert("Remediation error: " + e.message);
+  }
+}
+
+function resetKubeCluster() {
+  location.reload();
+}
+
+// Initialise setups
+loadSummary(); loadAlerts(); connectSSE();
+setInterval(loadSummary, 30000);
+</script>
+</body>
+</html>

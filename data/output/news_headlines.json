@@ -1,0 +1,842 @@
+[
+  {
+    "headline": "Automotive & Parts: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.107,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "AUTO"
+  },
+  {
+    "headline": "Automotive & Parts: Logistics bottlenecks delay key shipments, driving material costs higher",
+    "sentiment_score": 0.254,
+    "date": "2026-02-04",
+    "category": "supply_chain",
+    "sector_code": "AUTO"
+  },
+  {
+    "headline": "Automotive & Parts: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.274,
+    "date": "2026-02-04",
+    "category": "credit_event",
+    "sector_code": "AUTO"
+  },
+  {
+    "headline": "Automotive & Parts: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.046,
+    "date": "2026-01-20",
+    "category": "earnings",
+    "sector_code": "AUTO"
+  },
+  {
+    "headline": "Automotive & Parts: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": 0.075,
+    "date": "2026-02-22",
+    "category": "supply_chain",
+    "sector_code": "AUTO"
+  },
+  {
+    "headline": "Automotive & Parts: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.256,
+    "date": "2025-11-28",
+    "category": "credit_event",
+    "sector_code": "AUTO"
+  },
+  {
+    "headline": "Metals & Mining: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": -0.395,
+    "date": "2026-02-04",
+    "category": "supply_chain",
+    "sector_code": "METL"
+  },
+  {
+    "headline": "Metals & Mining: Industrial input price index rises, showing compounding cost inflation",
+    "sentiment_score": -0.775,
+    "date": "2025-12-05",
+    "category": "macro",
+    "sector_code": "METL"
+  },
+  {
+    "headline": "Metals & Mining: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": -0.429,
+    "date": "2025-12-05",
+    "category": "supply_chain",
+    "sector_code": "METL"
+  },
+  {
+    "headline": "Metals & Mining: Operating margins contract as supply-chain disruptions squeeze profits",
+    "sentiment_score": -0.514,
+    "date": "2025-12-05",
+    "category": "earnings",
+    "sector_code": "METL"
+  },
+  {
+    "headline": "Metals & Mining: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": -0.424,
+    "date": "2025-11-28",
+    "category": "credit_event",
+    "sector_code": "METL"
+  },
+  {
+    "headline": "Metals & Mining: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.582,
+    "date": "2025-12-05",
+    "category": "earnings",
+    "sector_code": "METL"
+  },
+  {
+    "headline": "Chemicals: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.273,
+    "date": "2026-02-04",
+    "category": "credit_event",
+    "sector_code": "CHEM"
+  },
+  {
+    "headline": "Chemicals: Debt service capacities weaken as floating interest rates rise",
+    "sentiment_score": 0.322,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "CHEM"
+  },
+  {
+    "headline": "Chemicals: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": 0.19,
+    "date": "2025-12-05",
+    "category": "macro",
+    "sector_code": "CHEM"
+  },
+  {
+    "headline": "Chemicals: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.249,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "CHEM"
+  },
+  {
+    "headline": "Chemicals: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": -0.105,
+    "date": "2025-11-28",
+    "category": "credit_event",
+    "sector_code": "CHEM"
+  },
+  {
+    "headline": "Chemicals: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": -0.053,
+    "date": "2026-02-22",
+    "category": "credit_event",
+    "sector_code": "CHEM"
+  },
+  {
+    "headline": "Food & Beverage: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": 0.434,
+    "date": "2026-01-20",
+    "category": "supply_chain",
+    "sector_code": "FOOD"
+  },
+  {
+    "headline": "Food & Beverage: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": 0.054,
+    "date": "2025-11-28",
+    "category": "supply_chain",
+    "sector_code": "FOOD"
+  },
+  {
+    "headline": "Food & Beverage: Logistics bottlenecks delay key shipments, driving material costs higher",
+    "sentiment_score": 0.37,
+    "date": "2026-02-04",
+    "category": "supply_chain",
+    "sector_code": "FOOD"
+  },
+  {
+    "headline": "Food & Beverage: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": 0.22,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "FOOD"
+  },
+  {
+    "headline": "Food & Beverage: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": 0.081,
+    "date": "2025-12-05",
+    "category": "macro",
+    "sector_code": "FOOD"
+  },
+  {
+    "headline": "Food & Beverage: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": 0.424,
+    "date": "2026-01-08",
+    "category": "supply_chain",
+    "sector_code": "FOOD"
+  },
+  {
+    "headline": "Agriculture: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": -0.175,
+    "date": "2026-01-08",
+    "category": "supply_chain",
+    "sector_code": "AGRI"
+  },
+  {
+    "headline": "Agriculture: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": -0.24,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "AGRI"
+  },
+  {
+    "headline": "Agriculture: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": -0.192,
+    "date": "2026-02-04",
+    "category": "supply_chain",
+    "sector_code": "AGRI"
+  },
+  {
+    "headline": "Agriculture: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": -0.295,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "AGRI"
+  },
+  {
+    "headline": "Agriculture: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.062,
+    "date": "2026-02-22",
+    "category": "macro",
+    "sector_code": "AGRI"
+  },
+  {
+    "headline": "Agriculture: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.009,
+    "date": "2026-02-04",
+    "category": "earnings",
+    "sector_code": "AGRI"
+  },
+  {
+    "headline": "Pharmaceuticals: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.298,
+    "date": "2025-12-19",
+    "category": "macro",
+    "sector_code": "PHRM"
+  },
+  {
+    "headline": "Pharmaceuticals: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.28,
+    "date": "2026-01-20",
+    "category": "macro",
+    "sector_code": "PHRM"
+  },
+  {
+    "headline": "Pharmaceuticals: Operating margins contract as supply-chain disruptions squeeze profits",
+    "sentiment_score": -0.141,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "PHRM"
+  },
+  {
+    "headline": "Pharmaceuticals: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.144,
+    "date": "2025-11-28",
+    "category": "earnings",
+    "sector_code": "PHRM"
+  },
+  {
+    "headline": "Pharmaceuticals: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": -0.331,
+    "date": "2026-02-04",
+    "category": "macro",
+    "sector_code": "PHRM"
+  },
+  {
+    "headline": "Pharmaceuticals: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.202,
+    "date": "2026-02-04",
+    "category": "earnings",
+    "sector_code": "PHRM"
+  },
+  {
+    "headline": "Technology: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": -0.284,
+    "date": "2025-12-05",
+    "category": "supply_chain",
+    "sector_code": "TECH"
+  },
+  {
+    "headline": "Technology: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.07,
+    "date": "2026-02-04",
+    "category": "macro",
+    "sector_code": "TECH"
+  },
+  {
+    "headline": "Technology: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": -0.182,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "TECH"
+  },
+  {
+    "headline": "Technology: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.091,
+    "date": "2026-02-04",
+    "category": "earnings",
+    "sector_code": "TECH"
+  },
+  {
+    "headline": "Technology: Operating margins contract as supply-chain disruptions squeeze profits",
+    "sentiment_score": -0.038,
+    "date": "2025-12-19",
+    "category": "earnings",
+    "sector_code": "TECH"
+  },
+  {
+    "headline": "Technology: Operating margins contract as supply-chain disruptions squeeze profits",
+    "sentiment_score": -0.005,
+    "date": "2026-01-08",
+    "category": "earnings",
+    "sector_code": "TECH"
+  },
+  {
+    "headline": "Telecommunications: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.019,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "TELC"
+  },
+  {
+    "headline": "Telecommunications: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": -0.23,
+    "date": "2026-01-20",
+    "category": "earnings",
+    "sector_code": "TELC"
+  },
+  {
+    "headline": "Telecommunications: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": 0.102,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "TELC"
+  },
+  {
+    "headline": "Telecommunications: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": -0.103,
+    "date": "2026-01-20",
+    "category": "earnings",
+    "sector_code": "TELC"
+  },
+  {
+    "headline": "Telecommunications: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": -0.18,
+    "date": "2025-12-05",
+    "category": "earnings",
+    "sector_code": "TELC"
+  },
+  {
+    "headline": "Telecommunications: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": 0.098,
+    "date": "2026-02-22",
+    "category": "macro",
+    "sector_code": "TELC"
+  },
+  {
+    "headline": "Energy & Utilities: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": 0.045,
+    "date": "2026-01-20",
+    "category": "credit_event",
+    "sector_code": "ENRG"
+  },
+  {
+    "headline": "Energy & Utilities: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": 0.285,
+    "date": "2026-02-04",
+    "category": "supply_chain",
+    "sector_code": "ENRG"
+  },
+  {
+    "headline": "Energy & Utilities: Logistics bottlenecks delay key shipments, driving material costs higher",
+    "sentiment_score": 0.462,
+    "date": "2026-02-04",
+    "category": "supply_chain",
+    "sector_code": "ENRG"
+  },
+  {
+    "headline": "Energy & Utilities: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": 0.073,
+    "date": "2026-02-04",
+    "category": "earnings",
+    "sector_code": "ENRG"
+  },
+  {
+    "headline": "Energy & Utilities: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": 0.34,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "ENRG"
+  },
+  {
+    "headline": "Energy & Utilities: Debt service capacities weaken as floating interest rates rise",
+    "sentiment_score": 0.243,
+    "date": "2025-12-05",
+    "category": "credit_event",
+    "sector_code": "ENRG"
+  },
+  {
+    "headline": "Real Estate: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": -0.21,
+    "date": "2026-01-20",
+    "category": "supply_chain",
+    "sector_code": "REIT"
+  },
+  {
+    "headline": "Real Estate: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": -0.182,
+    "date": "2025-12-19",
+    "category": "supply_chain",
+    "sector_code": "REIT"
+  },
+  {
+    "headline": "Real Estate: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": -0.392,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "REIT"
+  },
+  {
+    "headline": "Real Estate: Logistics bottlenecks delay key shipments, driving material costs higher",
+    "sentiment_score": -0.17,
+    "date": "2026-02-22",
+    "category": "supply_chain",
+    "sector_code": "REIT"
+  },
+  {
+    "headline": "Real Estate: Debt service capacities weaken as floating interest rates rise",
+    "sentiment_score": -0.137,
+    "date": "2026-02-04",
+    "category": "credit_event",
+    "sector_code": "REIT"
+  },
+  {
+    "headline": "Real Estate: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": -0.243,
+    "date": "2025-11-28",
+    "category": "supply_chain",
+    "sector_code": "REIT"
+  },
+  {
+    "headline": "Transportation & Logistics: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": 0.069,
+    "date": "2026-01-08",
+    "category": "earnings",
+    "sector_code": "TRAN"
+  },
+  {
+    "headline": "Transportation & Logistics: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": -0.223,
+    "date": "2025-12-19",
+    "category": "earnings",
+    "sector_code": "TRAN"
+  },
+  {
+    "headline": "Transportation & Logistics: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": -0.012,
+    "date": "2026-01-20",
+    "category": "supply_chain",
+    "sector_code": "TRAN"
+  },
+  {
+    "headline": "Transportation & Logistics: Industrial input price index rises, showing compounding cost inflation",
+    "sentiment_score": -0.009,
+    "date": "2025-12-19",
+    "category": "macro",
+    "sector_code": "TRAN"
+  },
+  {
+    "headline": "Transportation & Logistics: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": -0.071,
+    "date": "2026-02-22",
+    "category": "credit_event",
+    "sector_code": "TRAN"
+  },
+  {
+    "headline": "Transportation & Logistics: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": 0.131,
+    "date": "2025-11-12",
+    "category": "macro",
+    "sector_code": "TRAN"
+  },
+  {
+    "headline": "Construction & Engineering: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": -0.408,
+    "date": "2026-02-22",
+    "category": "supply_chain",
+    "sector_code": "CONS"
+  },
+  {
+    "headline": "Construction & Engineering: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": -0.429,
+    "date": "2025-12-05",
+    "category": "earnings",
+    "sector_code": "CONS"
+  },
+  {
+    "headline": "Construction & Engineering: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": -0.39,
+    "date": "2026-01-20",
+    "category": "credit_event",
+    "sector_code": "CONS"
+  },
+  {
+    "headline": "Construction & Engineering: Operating margins contract as supply-chain disruptions squeeze profits",
+    "sentiment_score": -0.454,
+    "date": "2025-12-19",
+    "category": "earnings",
+    "sector_code": "CONS"
+  },
+  {
+    "headline": "Construction & Engineering: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": -0.461,
+    "date": "2026-02-04",
+    "category": "credit_event",
+    "sector_code": "CONS"
+  },
+  {
+    "headline": "Construction & Engineering: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": -0.203,
+    "date": "2026-02-22",
+    "category": "credit_event",
+    "sector_code": "CONS"
+  },
+  {
+    "headline": "Retail & Consumer: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": 0.048,
+    "date": "2026-02-04",
+    "category": "macro",
+    "sector_code": "RETL"
+  },
+  {
+    "headline": "Retail & Consumer: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": 0.01,
+    "date": "2025-12-19",
+    "category": "earnings",
+    "sector_code": "RETL"
+  },
+  {
+    "headline": "Retail & Consumer: Debt service capacities weaken as floating interest rates rise",
+    "sentiment_score": 0.287,
+    "date": "2026-02-22",
+    "category": "credit_event",
+    "sector_code": "RETL"
+  },
+  {
+    "headline": "Retail & Consumer: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": 0.136,
+    "date": "2026-02-22",
+    "category": "supply_chain",
+    "sector_code": "RETL"
+  },
+  {
+    "headline": "Retail & Consumer: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": -0.07,
+    "date": "2025-12-05",
+    "category": "supply_chain",
+    "sector_code": "RETL"
+  },
+  {
+    "headline": "Retail & Consumer: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.212,
+    "date": "2026-02-22",
+    "category": "credit_event",
+    "sector_code": "RETL"
+  },
+  {
+    "headline": "Healthcare Services: Debt service capacities weaken as floating interest rates rise",
+    "sentiment_score": 0.303,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "HLTH"
+  },
+  {
+    "headline": "Healthcare Services: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": 0.245,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "HLTH"
+  },
+  {
+    "headline": "Healthcare Services: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.284,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "HLTH"
+  },
+  {
+    "headline": "Healthcare Services: Industrial input price index rises, showing compounding cost inflation",
+    "sentiment_score": 0.256,
+    "date": "2025-11-28",
+    "category": "macro",
+    "sector_code": "HLTH"
+  },
+  {
+    "headline": "Healthcare Services: Operating margins contract as supply-chain disruptions squeeze profits",
+    "sentiment_score": 0.049,
+    "date": "2026-01-20",
+    "category": "earnings",
+    "sector_code": "HLTH"
+  },
+  {
+    "headline": "Healthcare Services: Rating agency places multiple mid-market firms on downgrade watch",
+    "sentiment_score": 0.097,
+    "date": "2026-02-22",
+    "category": "credit_event",
+    "sector_code": "HLTH"
+  },
+  {
+    "headline": "Media & Entertainment: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.328,
+    "date": "2026-01-08",
+    "category": "credit_event",
+    "sector_code": "MDIA"
+  },
+  {
+    "headline": "Media & Entertainment: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": 0.385,
+    "date": "2025-11-28",
+    "category": "macro",
+    "sector_code": "MDIA"
+  },
+  {
+    "headline": "Media & Entertainment: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": 0.211,
+    "date": "2026-02-22",
+    "category": "earnings",
+    "sector_code": "MDIA"
+  },
+  {
+    "headline": "Media & Entertainment: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": 0.41,
+    "date": "2026-01-20",
+    "category": "macro",
+    "sector_code": "MDIA"
+  },
+  {
+    "headline": "Media & Entertainment: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.341,
+    "date": "2026-02-04",
+    "category": "credit_event",
+    "sector_code": "MDIA"
+  },
+  {
+    "headline": "Media & Entertainment: Debt service capacities weaken as floating interest rates rise",
+    "sentiment_score": 0.044,
+    "date": "2026-02-22",
+    "category": "credit_event",
+    "sector_code": "MDIA"
+  },
+  {
+    "headline": "Industrial Manufacturing: Critical component shortages halt production lines across key nodes",
+    "sentiment_score": 0.107,
+    "date": "2025-12-19",
+    "category": "supply_chain",
+    "sector_code": "INDU"
+  },
+  {
+    "headline": "Industrial Manufacturing: Covenant breaches spike across vulnerable mid-market borrower segments",
+    "sentiment_score": 0.082,
+    "date": "2025-11-12",
+    "category": "credit_event",
+    "sector_code": "INDU"
+  },
+  {
+    "headline": "Industrial Manufacturing: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": -0.082,
+    "date": "2026-01-08",
+    "category": "supply_chain",
+    "sector_code": "INDU"
+  },
+  {
+    "headline": "Industrial Manufacturing: Industrial input price index rises, showing compounding cost inflation",
+    "sentiment_score": 0.342,
+    "date": "2026-02-04",
+    "category": "macro",
+    "sector_code": "INDU"
+  },
+  {
+    "headline": "Industrial Manufacturing: Operating margins contract as supply-chain disruptions squeeze profits",
+    "sentiment_score": 0.102,
+    "date": "2025-12-05",
+    "category": "earnings",
+    "sector_code": "INDU"
+  },
+  {
+    "headline": "Industrial Manufacturing: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": 0.022,
+    "date": "2025-12-05",
+    "category": "macro",
+    "sector_code": "INDU"
+  },
+  {
+    "headline": "Financial Services: Industrial input price index rises, showing compounding cost inflation",
+    "sentiment_score": -0.152,
+    "date": "2026-02-22",
+    "category": "macro",
+    "sector_code": "FINC"
+  },
+  {
+    "headline": "Financial Services: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.17,
+    "date": "2026-01-20",
+    "category": "macro",
+    "sector_code": "FINC"
+  },
+  {
+    "headline": "Financial Services: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": -0.012,
+    "date": "2025-12-19",
+    "category": "macro",
+    "sector_code": "FINC"
+  },
+  {
+    "headline": "Financial Services: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": -0.202,
+    "date": "2026-02-22",
+    "category": "macro",
+    "sector_code": "FINC"
+  },
+  {
+    "headline": "Financial Services: Industrial input price index rises, showing compounding cost inflation",
+    "sentiment_score": -0.298,
+    "date": "2026-02-22",
+    "category": "macro",
+    "sector_code": "FINC"
+  },
+  {
+    "headline": "Financial Services: Strong revenue growth fails to offset escalating operational overheads",
+    "sentiment_score": 0.003,
+    "date": "2025-11-12",
+    "category": "earnings",
+    "sector_code": "FINC"
+  },
+  {
+    "headline": "Defense & Aerospace: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": 0.478,
+    "date": "2025-11-28",
+    "category": "macro",
+    "sector_code": "DEFN"
+  },
+  {
+    "headline": "Defense & Aerospace: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": 0.283,
+    "date": "2025-12-05",
+    "category": "supply_chain",
+    "sector_code": "DEFN"
+  },
+  {
+    "headline": "Defense & Aerospace: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": 0.38,
+    "date": "2026-02-04",
+    "category": "supply_chain",
+    "sector_code": "DEFN"
+  },
+  {
+    "headline": "Defense & Aerospace: Logistics bottlenecks delay key shipments, driving material costs higher",
+    "sentiment_score": 0.085,
+    "date": "2025-12-19",
+    "category": "supply_chain",
+    "sector_code": "DEFN"
+  },
+  {
+    "headline": "Defense & Aerospace: OEM supplier warns of delivery defaults due to input constraints",
+    "sentiment_score": 0.455,
+    "date": "2025-12-19",
+    "category": "supply_chain",
+    "sector_code": "DEFN"
+  },
+  {
+    "headline": "Defense & Aerospace: Corporate earnings fall short of expectations due to rising costs",
+    "sentiment_score": 0.092,
+    "date": "2025-12-19",
+    "category": "earnings",
+    "sector_code": "DEFN"
+  },
+  {
+    "headline": "MACRO: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.424,
+    "date": "2025-11-12",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.184,
+    "date": "2025-11-12",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.295,
+    "date": "2026-01-08",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Industrial input price index rises, showing compounding cost inflation",
+    "sentiment_score": -0.448,
+    "date": "2025-11-12",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.275,
+    "date": "2025-12-05",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": -0.397,
+    "date": "2026-02-04",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.2,
+    "date": "2026-01-08",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": -0.489,
+    "date": "2026-01-20",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": -0.333,
+    "date": "2025-11-12",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Central bank hints at persistent interest rate hikes to curb inflation",
+    "sentiment_score": -0.197,
+    "date": "2026-01-08",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.311,
+    "date": "2026-01-20",
+    "category": "macro",
+    "sector_code": "MACRO"
+  },
+  {
+    "headline": "MACRO: Energy price fluctuations pressure industrial operational cash flows",
+    "sentiment_score": -0.311,
+    "date": "2026-01-20",
+    "category": "macro",
+    "sector_code": "MACRO"
+  }
+]
