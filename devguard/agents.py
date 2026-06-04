@@ -119,41 +119,53 @@ def read_file(filename: str):
 
 
 class AuditorAgent:
-    """Audits code for vulnerabilities via heuristics (Semgrep + RAG in production)."""
+    """Audits code for vulnerabilities via MCP servers (Semgrep + RAG)."""
 
     async def audit(self, code: str) -> AuditorOutput:
-        """Audit code → AuditFinding[]."""
-        vulnerabilities = [
-            ("eval(", "eval() enables code injection", Severity.CRITICAL, "Use ast.literal_eval() or json.loads()"),
-            ("password", "Hardcoded credential", Severity.HIGH, "Use environment variables or vault"),
-            ("SELECT", "Potential SQL injection if not parameterized", Severity.CRITICAL, "Use parameterized queries (?, %s, :param)"),
-            ("os.system", "Command injection vulnerability", Severity.CRITICAL, "Use subprocess.run() with shell=False"),
-            ("requests.get", "Missing timeout on HTTP request", Severity.MEDIUM, "Add timeout parameter: requests.get(url, timeout=5)"),
-            ("open(", "Potential path traversal", Severity.HIGH, "Validate file paths to prevent '../' attacks"),
-        ]
+        """Audit code → AuditFinding[] using MCP servers."""
+        from mcp_servers.semgrep_server import mcp_semgrep
+        from mcp_servers.rag_server import mcp_rag
 
         findings = []
-        code_lower = code.lower()
         severity_counts = {}
 
-        for pattern, msg, severity, fix in vulnerabilities:
-            if pattern in code_lower:
-                finding = AuditFinding(
-                    code_location=f"line {code.count(chr(10)) // 2}",
-                    finding=msg,
-                    severity=severity,
-                    source=AuditSource.SEMGREP,
-                    remediation=fix,
-                    confidence=0.75
+        # Call Semgrep MCP server for SAST
+        semgrep_result = await mcp_semgrep.server.scan(code, language="python")
+        for finding in semgrep_result.get("findings", []):
+            audit_finding = AuditFinding(
+                code_location=f"line {finding.get('line', '?')}",
+                finding=finding.get("rule", "Unknown rule"),
+                severity=Severity(finding.get("severity", "medium").lower()),
+                source=AuditSource.SEMGREP,
+                remediation=finding.get("fix", "Review code"),
+                confidence=0.85
+            )
+            findings.append(audit_finding)
+            sev = audit_finding.severity.value
+            severity_counts[sev] = severity_counts.get(sev, 0) + 1
+
+        # Call RAG MCP server for CVE matching
+        rag_result = await mcp_rag.search_similar(code, top_k=3)
+        for match in rag_result.get("matches", []):
+            if match.get("similarity", 0) > 0.3:
+                audit_finding = AuditFinding(
+                    code_location="rag-match",
+                    finding=f"Similar pattern to {match['cve']}",
+                    cve_references=[match["cve"]],
+                    severity=Severity(match.get("severity", "high").lower()),
+                    source=AuditSource.RAG_SIMILARITY,
+                    remediation=match.get("fix", "Review code"),
+                    confidence=match.get("similarity", 0.5)
                 )
-                findings.append(finding)
-                severity_counts[severity.value] = severity_counts.get(severity.value, 0) + 1
+                findings.append(audit_finding)
+                sev = audit_finding.severity.value
+                severity_counts[sev] = severity_counts.get(sev, 0) + 1
 
         return AuditorOutput(
             findings=findings,
             remediation_suggestions=[f.remediation for f in findings[:3]],
             vulnerability_count_by_severity=severity_counts,
-            conviction=0.75 if findings else 0.95
+            conviction=0.85 if findings else 0.95
         )
 
 
