@@ -147,18 +147,14 @@ class DevguardOrchestrator:
                 "iteration_count": iteration + 1,
             }
 
-        # TODO: Call actual ArchitectAgent here
-        # For now, return stub
-        subtask = Subtask(
-            description=f"Implement secure {task_desc[:30]}",
-            security_surfaces=[],
-            context=task_desc
-        )
+        # Import and call ArchitectAgent
+        from devguard.agents import architect_agent
+        output: ArchitectOutput = await architect_agent.decompose(task_desc)
 
         return {
-            "subtasks": [subtask],
-            "architect_reasoning": "Decomposed task into 1 security-critical subtask",
-            "messages": ["Architect: decomposition complete"],
+            "subtasks": output.subtasks,
+            "architect_reasoning": output.reasoning,
+            "messages": [f"Architect: {output.reasoning}"],
             "iteration_count": iteration + 1,
         }
 
@@ -172,19 +168,14 @@ class DevguardOrchestrator:
         subtasks = state["subtasks"]
         policy = state["policy_state"]
 
+        # Import and call CoderAgent
+        from devguard.agents import coder_agent
+
         code_blocks = []
         for subtask in subtasks:
-            # TODO: Get current learned prompt from policy store
-            # vuln_prompt = self.policy_store.get_prompt(subtask.security_surfaces)
-
-            # TODO: Call actual CoderAgent here
-            code = CodeGeneration(
-                subtask_id=subtask.id,
-                code="# TODO: Generate secure code",
-                language="python",
-                model_used="claude-sonnet-4-20250514",
-                latency_ms=0
-            )
+            # Get current learned prompt from policy (placeholder for now)
+            prompt = f"Policy v{policy.policy_version}: Generate secure code for {','.join(s.value for s in subtask.security_surfaces)}"
+            code: CodeGeneration = await coder_agent.generate(subtask, prompt)
             code_blocks.append(code)
 
         return {
@@ -204,23 +195,31 @@ class DevguardOrchestrator:
         code_blocks = state["code_blocks"]
         policy = state["policy_state"]
 
-        all_findings = []
-        # TODO: Call Semgrep MCP server for each code block
-        # TODO: Call RAG MCP server for similarity search
-        # For now, return stub
+        # Import and call AuditorAgent
+        from devguard.agents import auditor_agent
 
-        # Compute reward signal
+        all_findings = []
+        all_remediation = []
+
+        for code_block in code_blocks:
+            # Call auditor for each code block
+            audit_result: AuditorOutput = await auditor_agent.audit(code_block.code)
+            all_findings.extend(audit_result.findings)
+            all_remediation.extend(audit_result.remediation_suggestions)
+
+        # Compute reward signal based on findings
+        vuln_count = len(all_findings)
         reward = RLRewardSignal(
-            vuln_reduction=0.8 if not all_findings else 0.5,
-            code_quality=0.75,
-            security_debt_added=float(len(all_findings)) / 10,
-            total_reward=0.65,
+            vuln_reduction=max(0, 1.0 - vuln_count / 10),
+            code_quality=max(0, 100 - vuln_count * 5) / 100,
+            security_debt_added=float(vuln_count) / 10,
+            total_reward=0.5 + (0.5 if vuln_count == 0 else -0.3 * min(1.0, vuln_count / 5)),
             policy_version=policy.policy_version
         )
 
         return {
             "audit_findings": all_findings,
-            "remediation_suggestions": [],
+            "remediation_suggestions": all_remediation[:3],
             "reward_signals": [reward],
             "messages": [f"Auditor: found {len(all_findings)} issues"],
             "iteration_count": iteration + 1,
