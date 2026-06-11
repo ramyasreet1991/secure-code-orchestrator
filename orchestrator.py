@@ -134,10 +134,13 @@ class PRISMOrchestrator:
                              "risk_score": action_plan.risk_score})
 
         # ── Step 4: Determine final verdict ───────────────────────────────────
+        quorum_met = len(scored_agents) >= 3
         if action_plan:
             final_verdict = action_plan.risk_verdict
         elif compliance and compliance.verdict.value == "BREACH":
             final_verdict = RiskVerdict.VETO
+        elif not quorum_met or compliance is None:
+            final_verdict = RiskVerdict.WARN
         elif consensus > 0.70:
             final_verdict = RiskVerdict.WARN
         else:

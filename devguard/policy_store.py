@@ -60,17 +60,26 @@ class PolicyStore:
     def get_prompt_guardrails(self, surface: str, top_n: int = 3) -> str:
         """Retrieve top N highly weighted security rules for the surface to include as prompt constraints."""
         w = self.weights.get(surface, {})
-        # Sort rules descending by weight
         sorted_rules = sorted(w.items(), key=lambda item: -item[1])
         top_rules = sorted_rules[:top_n]
-        
-        # Build prompt guidelines
-        prompt_lines = []
-        for r_name, r_weight in top_rules:
+
+        prompt_lines = [
+            "You MUST follow these security rules ranked by learned priority:",
+            "",
+        ]
+        for i, (r_name, r_weight) in enumerate(top_rules, 1):
             rule_info = next(r for r in self.rules if r["name"] == r_name)
-            prompt_lines.append(f"- **{rule_info['name'].replace('_',' ').upper()}**: {rule_info['rule']} (Priority Weight: {r_weight:.2f})")
-            
+            prompt_lines.append(f"{i}. [{r_weight:.0%} priority] {rule_info['rule']}")
+
+        prompt_lines.append("")
+        prompt_lines.append("If any rule conflicts with functionality, the security rule wins. Emit a comment explaining the tradeoff.")
         return "\n".join(prompt_lines)
+
+    def get_policy_version(self) -> int:
+        """Return a hash-based version of current weights for cache invalidation."""
+        import hashlib
+        state = str(sorted((s, sorted(w.items())) for s, w in self.weights.items()))
+        return int(hashlib.md5(state.encode()).hexdigest()[:8], 16)
 
 # Global Instance
 policy_store = PolicyStore()
