@@ -4,6 +4,7 @@ Serves the DEVGUARD prompt reinforcement learning loop.
 Run: uvicorn devguard_server:app --reload --port 8080
 """
 
+import os
 import sys
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
@@ -25,11 +26,13 @@ app = FastAPI(
 )
 
 # Enable CORS
+import os
+_ALLOWED_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:8080").split(",")]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"]
+    allow_origins=_ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"]
 )
 
 # Request Models

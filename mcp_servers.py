@@ -447,7 +447,9 @@ class RegulatoryMCP:
 class NotificationMCP:
     """Alert and reporting tools. Called by Orchestrator."""
     name = "notification_mcp"
-    _notifications: List[Dict] = []
+
+    def __init__(self):
+        self._notifications: List[Dict] = []
 
     def push_risk_alert(self, decision_id: str, summary: str, severity: int, borrower_id: str) -> ToolResult:
         alert = {"decision_id": decision_id, "summary": summary, "severity": severity,

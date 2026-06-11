@@ -6,14 +6,18 @@ Run: uvicorn api_server:app --reload --port 8000
 
 import asyncio
 import json
+import os
 import sys
+import logging
 from pathlib import Path
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, HTMLResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+logger = logging.getLogger("prism")
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -31,7 +35,7 @@ from kubeguard.mock_cluster import MOCK_NAMESPACES, MOCK_PODS
 
 
 # ── Load synthesized data ──────────────────────────────────────────────────────
-from mcp_servers import mcp, _load_borrowers
+from mcp_servers import _load_borrowers
 ALL_BORROWERS: List[Dict] = _load_borrowers()
 
 orchestrator = PRISMOrchestrator(ALL_BORROWERS)
@@ -42,25 +46,26 @@ app = FastAPI(
     description="JPMC Hackathon 2026 · Multi-agent credit risk platform",
     version="1.0.0",
 )
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+_ALLOWED_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:8000").split(",")]
+app.add_middleware(CORSMiddleware, allow_origins=_ALLOWED_ORIGINS, allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type", "Authorization"])
 
 
 # ── Request/Response models ────────────────────────────────────────────────────
 
 class InjectStressRequest(BaseModel):
     borrower_id: str
-    new_dscr: float
+    new_dscr: float = Field(..., ge=0, le=10)
 
 class ScanRequest(BaseModel):
-    severity_min: int = 4
-    max_decisions: int = 3
+    severity_min: int = Field(4, ge=1, le=5)
+    max_decisions: int = Field(3, ge=1, le=50)
 
 class DevguardGenerateRequest(BaseModel):
     task_id: str
-    epoch: int = 1
+    epoch: int = Field(1, ge=1, le=1000)
 
 class DevguardTrainRequest(BaseModel):
-    epochs: int = 30
+    epochs: int = Field(30, ge=1, le=1000)
 
 class KubeDiagnoseRequest(BaseModel):
     namespace: str
@@ -68,6 +73,17 @@ class KubeDiagnoseRequest(BaseModel):
 class KubeRemediateRequest(BaseModel):
     namespace: str
     action_id: str
+
+
+class HealthResponse(BaseModel):
+    status: str
+    borrowers_loaded: int
+    decisions_made: int
+    version: str
+
+class ReadinessResponse(BaseModel):
+    ready: bool
+    checks: Dict[str, bool]
 
 
 
@@ -185,12 +201,18 @@ async def event_stream():
     """Server-Sent Events for live dashboard updates."""
     async def generate() -> AsyncGenerator[str, None]:
         last_idx = 0
+        heartbeat_counter = 0
         while True:
             events = orchestrator.live_events
             while last_idx < len(events):
                 event = events[last_idx]
                 yield f"data: {json.dumps(event)}\n\n"
                 last_idx += 1
+                heartbeat_counter = 0
+            heartbeat_counter += 1
+            if heartbeat_counter >= 50:
+                yield ": heartbeat\n\n"
+                heartbeat_counter = 0
             await asyncio.sleep(0.3)
     return StreamingResponse(generate(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
@@ -364,8 +386,21 @@ async def kubeguard_remediate(req: KubeRemediateRequest):
 
 # ── Health check ───────────────────────────────────────────────────────────────
 
-@app.get("/health")
+@app.get("/health", response_model=HealthResponse)
 async def health():
     return {"status": "ok", "borrowers_loaded": len(ALL_BORROWERS),
             "decisions_made": len(orchestrator.decisions), "version": "1.0.0"}
+
+@app.get("/health/ready", response_model=ReadinessResponse)
+async def readiness():
+    checks = {
+        "borrowers_loaded": len(ALL_BORROWERS) > 0,
+        "mcp_servers": hasattr(mcp, "portfolio") and mcp.portfolio is not None,
+        "policy_store": len(policy_store.surfaces) > 0,
+    }
+    all_ready = all(checks.values())
+    if not all_ready:
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=503, content={"ready": False, "checks": checks})
+    return {"ready": True, "checks": checks}
 
